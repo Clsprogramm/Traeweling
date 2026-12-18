@@ -9,7 +9,9 @@
 <meta name="apple-mobile-web-app-title" content="Träwel">
 <meta name="theme-color" content="#0c0d12">
 <title>Träwel · Check-in</title>
-<link rel="apple-touch-icon" id="appleIcon">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" type="image/png" href="icons/icon-192.png">
+<link rel="apple-touch-icon" id="appleIcon" href="icons/icon-180.png">
 <style>
 :root{
   --bg:#f2f2f5;--bg2:#e8e8ee;--card:#ffffff;--card2:#f6f6f9;--ink:#101116;--mute:#6c6f7a;--line:rgba(0,0,0,.08);
@@ -1767,6 +1769,7 @@ function boot(){
 document.addEventListener("visibilitychange", () => { if (!document.hidden && TAB==="checkin" && $("#liveBox")) loadLive(); });
 window.addEventListener("error", e => { try{ toast("Fehler: "+e.message); }catch(_){} });
 boot();
+if ("serviceWorker" in navigator && location.protocol !== "file:") window.addEventListener("load", () => navigator.serviceWorker.register("sw.js").catch(()=>{}));
 </script>
 </body>
 </html>
